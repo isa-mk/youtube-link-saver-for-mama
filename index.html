@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Link Saver</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    input {
+      width: 75%;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background: #eee;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    a {
+      text-decoration: none;
+      color: blue;
+      word-break: break-all;
+    }
+
+    .delete-btn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>YouTube Link Saver</h1>
+
+    <input type="text" id="youtubeLink" placeholder="Paste YouTube link here">
+    <button onclick="saveLink()">Save</button>
+
+    <ul id="linkList"></ul>
+  </div>
+
+  <script>
+    // Load saved links when page opens
+    let links = JSON.parse(localStorage.getItem("youtubeLinks")) || [];
+
+    function displayLinks() {
+      const list = document.getElementById("linkList");
+      list.innerHTML = "";
+
+      links.forEach((link, index) => {
+        const li = document.createElement("li");
+
+        li.innerHTML = `
+          <a href="${link}" target="_blank">${link}</a>
+          <button class="delete-btn" onclick="deleteLink(${index})">Delete</button>
+        `;
+
+        list.appendChild(li);
+      });
+    }
+
+    function saveLink() {
+      const input = document.getElementById("youtubeLink");
+      const link = input.value.trim();
+
+      if (link === "") {
+        alert("Please enter a YouTube link.");
+        return;
+      }
+
+      links.push(link);
+
+      // Save permanently in browser
+      localStorage.setItem("youtubeLinks", JSON.stringify(links));
+
+      input.value = "";
+      displayLinks();
+    }
+
+    function deleteLink(index) {
+      links.splice(index, 1);
+
+      localStorage.setItem("youtubeLinks", JSON.stringify(links));
+
+      displayLinks();
+    }
+
+    // Show links on page load
+    displayLinks();
+  </script>
+
+</body>
+</html>
